@@ -8,7 +8,7 @@ const base = process.argv[2];
 const expectedCommit = process.argv[3];
 if (!base || !/^https?:\/\//.test(base)) throw new Error('Uso: node scripts/smoke-live.mjs URL [SHA completo]');
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 if (!url || !key) throw new Error('Configurá las variables públicas en .env.local; no pegues claves en el chat.');
 const clients = [0, 1].map(() => createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }));
 const pass = message => console.log(`OK · ${message}`);

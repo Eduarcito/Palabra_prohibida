@@ -15,7 +15,7 @@ Next.js (App Router), JavaScript, CSS, Supabase Auth + PostgreSQL y OpenAI Respo
 | Variable | Uso |
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | URL del proyecto Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave pública `anon` o publishable del mismo proyecto |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clave pública publishable del mismo proyecto; también se acepta `NEXT_PUBLIC_SUPABASE_ANON_KEY` para la clave `anon` tradicional |
 | `SUPABASE_SERVICE_ROLE_KEY` | Clave de servidor `service_role` o secret del mismo proyecto; nunca pública |
 | `OPENAI_API_KEY` | Clave de un proyecto OpenAI con acceso y crédito disponibles |
 | `OPENAI_MODEL` | Modelo de Responses API, por ejemplo `gpt-4.1-mini` |
