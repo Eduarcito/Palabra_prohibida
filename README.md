@@ -43,6 +43,10 @@ npm start
 4. Antes del submit, abrí la URL pública desde una sesión sin acceso al hosting. Probá: portada → invitado → `VOLCAN` rechazado sin consumir → una pista válida y respuesta real → recarga con el mismo historial → terminar → Volvé a jugar.
 5. Verificá el commit del despliegue. Los tests simulados y el build local no acreditan esta prueba pública. El submit del evento es manual y lo hace el propietario.
 
+`/api/version` expone el SHA del build. Para un despliegue por CLI sin metadatos Git, pasá `--build-env BUILD_SHA=<SHA completo>` a `vercel --prod`.
+
+Con el servidor local o público disponible, `node scripts/smoke-live.mjs https://TU-URL SHA_COMPLETO` verifica Auth, RLS, duplicados, persistencia y una ronda con **IA real**. Crea dos identidades anónimas de prueba y consume hasta cinco solicitudes de OpenAI; no usa la clave de servicio ni imprime credenciales. Esta prueba de API se complementa con abrir la URL pública y recargar en el navegador.
+
 ## Garantías del servidor
 
 - Verifica cada token con Supabase Auth (`getUser`). RLS permite leer solo las partidas propias; el navegador no puede escribir tablas ni ejecutar funciones de turnos.
